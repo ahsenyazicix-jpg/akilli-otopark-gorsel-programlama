@@ -53,10 +53,17 @@
             chkVale = new CheckBox();
             btnAracGiris = new Button();
             btnAracCikis = new Button();
+            lblKullanici = new Label();
+            lblDoluluk = new Label();
+            lblTarife = new Label();
+            btnOturumuKapat = new Button();
+            grpIslemGecmisi = new GroupBox();
+            lstIslemler = new ListBox();
             grpParkYerleri.SuspendLayout();
             grpAracIslemleri.SuspendLayout();
             grpAbonelik.SuspendLayout();
             grpEkHizmetler.SuspendLayout();
+            grpIslemGecmisi.SuspendLayout();
             SuspendLayout();
             // 
             // grpParkYerleri
@@ -70,7 +77,7 @@
             grpParkYerleri.Controls.Add(btnA3);
             grpParkYerleri.Controls.Add(btnA2);
             grpParkYerleri.Controls.Add(btnA1);
-            grpParkYerleri.Location = new Point(12, 12);
+            grpParkYerleri.Location = new Point(12, 44);
             grpParkYerleri.Name = "grpParkYerleri";
             grpParkYerleri.Size = new Size(500, 210);
             grpParkYerleri.TabIndex = 0;
@@ -186,7 +193,7 @@
             grpAracIslemleri.Controls.Add(lblPlaka);
             grpAracIslemleri.Controls.Add(lblSeciliYer);
             grpAracIslemleri.ImeMode = ImeMode.Off;
-            grpAracIslemleri.Location = new Point(532, 12);
+            grpAracIslemleri.Location = new Point(532, 44);
             grpAracIslemleri.Name = "grpAracIslemleri";
             grpAracIslemleri.Size = new Size(640, 260);
             grpAracIslemleri.TabIndex = 1;
@@ -347,11 +354,75 @@
             btnAracCikis.Text = "Çıkış ve Ödeme";
             btnAracCikis.UseVisualStyleBackColor = true;
             // 
+            // lblKullanici
+            // 
+            lblKullanici.AutoSize = true;
+            lblKullanici.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
+            lblKullanici.Location = new Point(12, 12);
+            lblKullanici.Name = "lblKullanici";
+            lblKullanici.Size = new Size(90, 17);
+            lblKullanici.TabIndex = 2;
+            lblKullanici.Text = "Giriş yapan: -";
+            // 
+            // lblDoluluk
+            // 
+            lblDoluluk.AutoSize = true;
+            lblDoluluk.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
+            lblDoluluk.Location = new Point(530, 12);
+            lblDoluluk.Name = "lblDoluluk";
+            lblDoluluk.Size = new Size(118, 17);
+            lblDoluluk.TabIndex = 3;
+            lblDoluluk.Text = "Doluluk: 0/8 (%0)";
+            // 
+            // lblTarife
+            // 
+            lblTarife.AutoSize = true;
+            lblTarife.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
+            lblTarife.Location = new Point(214, 14);
+            lblTarife.Name = "lblTarife";
+            lblTarife.Size = new Size(97, 17);
+            lblTarife.TabIndex = 4;
+            lblTarife.Text = "Tarife: Normal";
+            // 
+            // btnOturumuKapat
+            // 
+            btnOturumuKapat.Location = new Point(1040, 8);
+            btnOturumuKapat.Name = "btnOturumuKapat";
+            btnOturumuKapat.Size = new Size(130, 30);
+            btnOturumuKapat.TabIndex = 5;
+            btnOturumuKapat.Text = "Oturumu Kapat";
+            btnOturumuKapat.UseVisualStyleBackColor = true;
+            // 
+            // grpIslemGecmisi
+            // 
+            grpIslemGecmisi.BackColor = SystemColors.ActiveCaption;
+            grpIslemGecmisi.Controls.Add(lstIslemler);
+            grpIslemGecmisi.Location = new Point(12, 265);
+            grpIslemGecmisi.Name = "grpIslemGecmisi";
+            grpIslemGecmisi.Size = new Size(500, 430);
+            grpIslemGecmisi.TabIndex = 6;
+            grpIslemGecmisi.TabStop = false;
+            grpIslemGecmisi.Text = "İşlem Geçmişi";
+            // 
+            // lstIslemler
+            // 
+            lstIslemler.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 162);
+            lstIslemler.FormattingEnabled = true;
+            lstIslemler.Location = new Point(10, 25);
+            lstIslemler.Name = "lstIslemler";
+            lstIslemler.Size = new Size(480, 394);
+            lstIslemler.TabIndex = 0;
+            // 
             // FrmAnaSayfa
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1184, 711);
+            Controls.Add(grpIslemGecmisi);
+            Controls.Add(btnOturumuKapat);
+            Controls.Add(lblTarife);
+            Controls.Add(lblDoluluk);
+            Controls.Add(lblKullanici);
             Controls.Add(grpAracIslemleri);
             Controls.Add(grpParkYerleri);
             FormBorderStyle = FormBorderStyle.FixedSingle;
@@ -366,7 +437,9 @@
             grpAbonelik.PerformLayout();
             grpEkHizmetler.ResumeLayout(false);
             grpEkHizmetler.PerformLayout();
+            grpIslemGecmisi.ResumeLayout(false);
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
@@ -396,5 +469,11 @@
         private CheckBox chkYikama;
         private Button btnAracCikis;
         private Button btnAracGiris;
+        private Label lblKullanici;
+        private Label lblDoluluk;
+        private Label lblTarife;
+        private Button btnOturumuKapat;
+        private GroupBox grpIslemGecmisi;
+        private ListBox lstIslemler;
     }
 }
