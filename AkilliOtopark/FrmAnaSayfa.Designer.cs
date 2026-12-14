@@ -475,7 +475,6 @@
             lblSaatlikUcret.Size = new Size(136, 15);
             lblSaatlikUcret.TabIndex = 0;
             lblSaatlikUcret.Text = "Saatlik ücret (Otomobil):";
-            lblSaatlikUcret.Click += label1_Click;
             // 
             // lblKasa
             // 
@@ -530,6 +529,7 @@
             Name = "FrmAnaSayfa";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Akıllı Otopark - Kontrol Paneli";
+            Load += FrmAnaSayfa_Load;
             grpParkYerleri.ResumeLayout(false);
             grpAracIslemleri.ResumeLayout(false);
             grpAracIslemleri.PerformLayout();

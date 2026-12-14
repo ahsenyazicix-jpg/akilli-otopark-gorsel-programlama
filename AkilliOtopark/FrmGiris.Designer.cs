@@ -35,8 +35,8 @@
             txtSifre = new TextBox();
             chkSifreGoster = new CheckBox();
             grpRol = new GroupBox();
-            rdbYonetici = new RadioButton();
             rdbGorevli = new RadioButton();
+            rdbYonetici = new RadioButton();
             btnGiris = new Button();
             btnKapat = new Button();
             grpRol.SuspendLayout();
@@ -67,6 +67,7 @@
             txtKullaniciAdi.Name = "txtKullaniciAdi";
             txtKullaniciAdi.Size = new Size(100, 23);
             txtKullaniciAdi.TabIndex = 2;
+            txtKullaniciAdi.TextChanged += txtKullaniciAdi_TextChanged;
             // 
             // lblSifre
             // 
@@ -84,6 +85,7 @@
             txtSifre.Size = new Size(100, 23);
             txtSifre.TabIndex = 4;
             txtSifre.UseSystemPasswordChar = true;
+            txtSifre.TextChanged += txtSifre_TextChanged;
             // 
             // chkSifreGoster
             // 
@@ -94,6 +96,7 @@
             chkSifreGoster.TabIndex = 5;
             chkSifreGoster.Text = "Şifreyi göster";
             chkSifreGoster.UseVisualStyleBackColor = true;
+            chkSifreGoster.CheckedChanged += chkSifreGoster_CheckedChanged;
             // 
             // grpRol
             // 
@@ -106,18 +109,6 @@
             grpRol.TabStop = false;
             grpRol.Text = "Giriş Türü";
             // 
-            // rdbYonetici
-            // 
-            rdbYonetici.AutoSize = true;
-            rdbYonetici.Checked = true;
-            rdbYonetici.Location = new Point(13, 20);
-            rdbYonetici.Name = "rdbYonetici";
-            rdbYonetici.Size = new Size(67, 19);
-            rdbYonetici.TabIndex = 0;
-            rdbYonetici.TabStop = true;
-            rdbYonetici.Text = "Yönetici";
-            rdbYonetici.UseVisualStyleBackColor = true;
-            // 
             // rdbGorevli
             // 
             rdbGorevli.AutoSize = true;
@@ -127,6 +118,16 @@
             rdbGorevli.TabIndex = 1;
             rdbGorevli.Text = "Görevli";
             rdbGorevli.UseVisualStyleBackColor = true;
+            // 
+            // rdbYonetici
+            // 
+            rdbYonetici.AutoSize = true;
+            rdbYonetici.Location = new Point(13, 20);
+            rdbYonetici.Name = "rdbYonetici";
+            rdbYonetici.Size = new Size(67, 19);
+            rdbYonetici.TabIndex = 0;
+            rdbYonetici.Text = "Yönetici";
+            rdbYonetici.UseVisualStyleBackColor = true;
             // 
             // btnGiris
             // 
@@ -147,6 +148,7 @@
             btnKapat.TabIndex = 8;
             btnKapat.Text = "Kapat";
             btnKapat.UseVisualStyleBackColor = true;
+            btnKapat.Click += btnKapat_Click;
             // 
             // FrmGiris
             // 

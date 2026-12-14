@@ -3,9 +3,44 @@ namespace AkilliOtopark
     public partial class FrmGiris : Form
     {
         int kalanHak = 3;
+
         public FrmGiris()
         {
             InitializeComponent();
+        }
+
+        private void txtKullaniciAdi_TextChanged(object sender, EventArgs e)
+        {
+            AlanlariKontrolEt();
+        }
+
+        private void txtSifre_TextChanged(object sender, EventArgs e)
+        {
+            AlanlariKontrolEt();
+        }
+
+        private void AlanlariKontrolEt()
+        {
+            if (txtKullaniciAdi.Text.Trim() != "" && txtSifre.Text != "")
+            {
+                btnGiris.Enabled = true;
+            }
+            else
+            {
+                btnGiris.Enabled = false;
+            }
+        }
+
+        private void chkSifreGoster_CheckedChanged(object sender, EventArgs e)
+        {
+            if (chkSifreGoster.Checked)
+            {
+                txtSifre.UseSystemPasswordChar = false;
+            }
+            else
+            {
+                txtSifre.UseSystemPasswordChar = true;
+            }
         }
 
         private void btnGiris_Click(object sender, EventArgs e)
@@ -24,13 +59,11 @@ namespace AkilliOtopark
             // 2) Bilgiler doğru mu?
             if (kullaniciAdi == "admin" && sifre == "1234" && rdbYonetici.Checked)
             {
-                MessageBox.Show("Hoş geldiniz, Yönetici!", "Giriş Başarılı",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                PaneliAc(kullaniciAdi, "Yönetici");
             }
             else if (kullaniciAdi == "gorevli" && sifre == "1234" && rdbGorevli.Checked)
             {
-                MessageBox.Show("Hoş geldiniz, Görevli!", "Giriş Başarılı",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                PaneliAc(kullaniciAdi, "Görevli");
             }
             else
             {
@@ -53,6 +86,25 @@ namespace AkilliOtopark
                     grpRol.Enabled = false;
                 }
             }
+        }
+
+        private void PaneliAc(string kullaniciAdi, string rol)
+        {
+            FrmAnaSayfa anaSayfa = new FrmAnaSayfa(kullaniciAdi, rol);
+            this.Hide();
+            anaSayfa.ShowDialog();
+
+            // Ana ekran kapanınca (oturum kapatılınca) giriş ekranı temizlenip tekrar gösterilir
+            txtSifre.Clear();
+            rdbYonetici.Checked = false;
+            rdbGorevli.Checked = false;
+            kalanHak = 3;
+            this.Show();
+        }
+
+        private void btnKapat_Click(object sender, EventArgs e)
+        {
+            Application.Exit();
         }
     }
 }
