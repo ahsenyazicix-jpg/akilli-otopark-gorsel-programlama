@@ -10,5 +10,6 @@
         public bool Sarj { get; set; }
         public bool Vale { get; set; }
         public DateTime GirisZamani { get; set; }
+        public bool SensorAraci { get; set; }   // true ise araç sensör simülasyonuyla geldi
     }
 }

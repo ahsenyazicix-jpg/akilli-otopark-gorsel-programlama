@@ -16,6 +16,9 @@
         decimal gunlukKasa = 0;
         int tamamlananIslem = 0;
 
+        // Sensör simülasyonu için rastgele sayı üretici
+        Random rastgele = new Random();
+
         public FrmAnaSayfa(string kullaniciAdi, string rol)
         {
             InitializeComponent();
@@ -301,19 +304,9 @@
                 return;
             }
 
-            // Ödeme alındı: Kasa ve istatistikler güncellenir
-            gunlukKasa = gunlukKasa + toplamTutar;
-            tamamlananIslem++;
-            lblKasa.Text = "Günlük Kasa: " + gunlukKasa.ToString("N2") + " TL";
-            lblIslemSayisi.Text = "Tamamlanan işlem: " + tamamlananIslem;
-
-            // Park yeri boşaltılır
-            seciliYer.Tag = null;
-            seciliYer.Text = yerKodu;
-            seciliYer.BackColor = Color.LightGreen;
-
-            doluYerSayisi--;
-            DolulukGuncelle();
+            // Ödeme alındı: Kasa ve park yeri güncellenir
+            KasayaEkle(toplamTutar);
+            ParkYeriniBosalt(seciliYer);
 
             lstIslemler.Items.Insert(0, "[" + cikisZamani.ToString("HH:mm") + "] ÇIKIŞ   " +
                 yerKodu + "   " + arac.Plaka + "   Ödenen: " + toplamTutar.ToString("N2") + " TL");
@@ -321,7 +314,158 @@
             SecimiSifirla();
         }
 
+        // ---------------- YÖNETİCİ PANELİ ----------------
+
+        private void btnUcretGuncelle_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                // Sayı yerine harf yazılırsa burada FormatException oluşur
+                decimal yeniUcret = decimal.Parse(txtSaatlikUcret.Text.Trim());
+
+                if (yeniUcret <= 0)
+                {
+                    MessageBox.Show("Ücret 0 veya negatif olamaz.", "Geçersiz Ücret",
+                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                if (yeniUcret > 1000)
+                {
+                    MessageBox.Show("Saatlik ücret 1000 TL'den fazla olamaz.\nOndalık sayılarda virgül kullanınız (örnek: 45,50).",
+                        "Geçersiz Ücret", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                saatlikUcret = yeniUcret;
+
+                lstIslemler.Items.Insert(0, "[" + DateTime.Now.ToString("HH:mm") + "] TARİFE  Saatlik ücret " +
+                    saatlikUcret.ToString("N2") + " TL olarak güncellendi");
+
+                MessageBox.Show("Yeni saatlik ücretler:\n\n" +
+                    "Otomobil: " + saatlikUcret.ToString("N2") + " TL\n" +
+                    "SUV: " + (saatlikUcret * 1.25m).ToString("N2") + " TL\n" +
+                    "Minibüs: " + (saatlikUcret * 1.75m).ToString("N2") + " TL\n" +
+                    "Motosiklet: " + (saatlikUcret * 0.5m).ToString("N2") + " TL",
+                    "Tarife Güncellendi", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (FormatException)
+            {
+                MessageBox.Show("Lütfen geçerli bir sayı giriniz.\nÖrnek: 45 veya 45,50", "Hatalı Giriş",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                txtSaatlikUcret.Text = saatlikUcret.ToString();
+                txtSaatlikUcret.Focus();
+            }
+        }
+
+        // ---------------- SENSÖR SİMÜLASYONU (IoT) ----------------
+
+        private void chkSensorSimulasyonu_CheckedChanged(object sender, EventArgs e)
+        {
+            if (chkSensorSimulasyonu.Checked)
+            {
+                tmrSensor.Start();
+                lstIslemler.Items.Insert(0, "[" + DateTime.Now.ToString("HH:mm") + "] SENSÖR  Simülasyon başlatıldı");
+            }
+            else
+            {
+                tmrSensor.Stop();
+                lstIslemler.Items.Insert(0, "[" + DateTime.Now.ToString("HH:mm") + "] SENSÖR  Simülasyon durduruldu");
+            }
+        }
+
+        private void tmrSensor_Tick(object sender, EventArgs e)
+        {
+            // Rastgele bir park yerinin sensörü okunur (0-7 arası sayı)
+            int sira = rastgele.Next(0, 8);
+            Button yer;
+
+            switch (sira)
+            {
+                case 0: yer = btnA1; break;
+                case 1: yer = btnA2; break;
+                case 2: yer = btnA3; break;
+                case 3: yer = btnA4; break;
+                case 4: yer = btnB1; break;
+                case 5: yer = btnB2; break;
+                case 6: yer = btnB3; break;
+                default: yer = btnB4; break;
+            }
+
+            // Görevli şu an bu yerle işlem yapıyorsa sensör karışmaz
+            if (yer == seciliYer)
+            {
+                return;
+            }
+
+            string yerKodu = yer.Text.Substring(0, 3);
+            string saat = DateTime.Now.ToString("HH:mm");
+
+            if (yer.Tag == null)
+            {
+                // Yer boş: Sensör araç algıladı, plaka tanıma ile otomatik kayıt
+                AracBilgisi arac = new AracBilgisi();
+                arac.Plaka = "34 SNS " + rastgele.Next(100, 1000);
+                arac.AracTipi = "Otomobil";
+                arac.Abonelik = "Yok";
+                arac.GirisZamani = DateTime.Now;
+                arac.SensorAraci = true;
+
+                yer.Tag = arac;
+                yer.Text = yerKodu + "\n" + arac.Plaka;
+                yer.BackColor = Color.LightCoral;
+
+                doluYerSayisi++;
+                DolulukGuncelle();
+
+                lstIslemler.Items.Insert(0, "[" + saat + "] SENSÖR  " + yerKodu +
+                    "   Araç algılandı: " + arac.Plaka);
+            }
+            else
+            {
+                AracBilgisi arac = (AracBilgisi)yer.Tag;
+
+                // Görevlinin kaydettiği araçlara sensör dokunmaz
+                if (arac.SensorAraci == false)
+                {
+                    return;
+                }
+
+                // Sensörün getirdiği araç çıkıyor: Otomatik ödeme
+                decimal yogunlukCarpani = 1.00m;
+                if (doluYerSayisi * 100 / toplamYerSayisi >= 75)
+                {
+                    yogunlukCarpani = 1.25m;
+                }
+                decimal ucret = saatlikUcret * yogunlukCarpani;   // en az 1 saat
+
+                KasayaEkle(ucret);
+                ParkYeriniBosalt(yer);
+
+                lstIslemler.Items.Insert(0, "[" + saat + "] SENSÖR  " + yerKodu + "   Yer boşaldı: " +
+                    arac.Plaka + "   Otomatik ödeme: " + ucret.ToString("N2") + " TL");
+            }
+        }
+
         // ---------------- YARDIMCI METOTLAR ----------------
+
+        private void KasayaEkle(decimal tutar)
+        {
+            gunlukKasa = gunlukKasa + tutar;
+            tamamlananIslem++;
+            lblKasa.Text = "Günlük Kasa: " + gunlukKasa.ToString("N2") + " TL";
+            lblIslemSayisi.Text = "Tamamlanan işlem: " + tamamlananIslem;
+        }
+
+        private void ParkYeriniBosalt(Button yer)
+        {
+            string yerKodu = yer.Text.Substring(0, 3);
+            yer.Tag = null;
+            yer.Text = yerKodu;
+            yer.BackColor = Color.LightGreen;
+            doluYerSayisi--;
+            DolulukGuncelle();
+        }
 
         private void GirisAlanlariniAyarla(bool acik)
         {

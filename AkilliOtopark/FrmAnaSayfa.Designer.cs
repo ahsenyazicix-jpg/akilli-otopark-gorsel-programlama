@@ -413,7 +413,8 @@
             btnOturumuKapat.TabIndex = 5;
             btnOturumuKapat.Text = "Oturumu Kapat";
             btnOturumuKapat.UseVisualStyleBackColor = true;
-            btnOturumuKapat.Click += btnOturumuKapat_Click;            // 
+            btnOturumuKapat.Click += btnOturumuKapat_Click;
+            // 
             // grpIslemGecmisi
             // 
             grpIslemGecmisi.BackColor = SystemColors.ActiveCaption;
@@ -461,6 +462,7 @@
             chkSensorSimulasyonu.TabIndex = 6;
             chkSensorSimulasyonu.Text = "Sensör simülasyonunu başlat (IoT)";
             chkSensorSimulasyonu.UseVisualStyleBackColor = true;
+            chkSensorSimulasyonu.CheckedChanged += chkSensorSimulasyonu_CheckedChanged;
             // 
             // lblIslemSayisi
             // 
@@ -490,6 +492,7 @@
             btnUcretGuncelle.TabIndex = 3;
             btnUcretGuncelle.Text = "Ücreti Güncelle";
             btnUcretGuncelle.UseVisualStyleBackColor = true;
+            btnUcretGuncelle.Click += btnUcretGuncelle_Click;
             // 
             // lblTL
             // 
@@ -520,6 +523,7 @@
             // tmrSensor
             // 
             tmrSensor.Interval = 4000;
+            tmrSensor.Tick += tmrSensor_Tick;
             // 
             // FrmAnaSayfa
             // 
