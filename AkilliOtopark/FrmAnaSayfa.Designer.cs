@@ -61,13 +61,13 @@
             grpIslemGecmisi = new GroupBox();
             lstIslemler = new ListBox();
             grpYoneticiPaneli = new GroupBox();
+            chkSensorSimulasyonu = new CheckBox();
+            lblIslemSayisi = new Label();
+            lblKasa = new Label();
             btnUcretGuncelle = new Button();
             lblTL = new Label();
             txtSaatlikUcret = new TextBox();
             lblSaatlikUcret = new Label();
-            lblKasa = new Label();
-            lblIslemSayisi = new Label();
-            chkSensorSimulasyonu = new CheckBox();
             tmrSensor = new System.Windows.Forms.Timer(components);
             grpParkYerleri.SuspendLayout();
             grpAracIslemleri.SuspendLayout();
@@ -106,6 +106,7 @@
             btnB4.TabIndex = 7;
             btnB4.Text = "B-4";
             btnB4.UseVisualStyleBackColor = false;
+            btnB4.Click += ParkYeri_Click;
             // 
             // btnB3
             // 
@@ -118,6 +119,7 @@
             btnB3.TabIndex = 6;
             btnB3.Text = "B-3";
             btnB3.UseVisualStyleBackColor = false;
+            btnB3.Click += ParkYeri_Click;
             // 
             // btnB2
             // 
@@ -130,6 +132,7 @@
             btnB2.TabIndex = 5;
             btnB2.Text = "B-2";
             btnB2.UseVisualStyleBackColor = false;
+            btnB2.Click += ParkYeri_Click;
             // 
             // btnB1
             // 
@@ -142,6 +145,7 @@
             btnB1.TabIndex = 4;
             btnB1.Text = "B-1";
             btnB1.UseVisualStyleBackColor = false;
+            btnB1.Click += ParkYeri_Click;
             // 
             // btnA4
             // 
@@ -154,6 +158,7 @@
             btnA4.TabIndex = 3;
             btnA4.Text = "A-4";
             btnA4.UseVisualStyleBackColor = false;
+            btnA4.Click += ParkYeri_Click;
             // 
             // btnA3
             // 
@@ -166,6 +171,7 @@
             btnA3.TabIndex = 2;
             btnA3.Text = "A-3";
             btnA3.UseVisualStyleBackColor = false;
+            btnA3.Click += ParkYeri_Click;
             // 
             // btnA2
             // 
@@ -178,6 +184,7 @@
             btnA2.TabIndex = 1;
             btnA2.Text = "A-2";
             btnA2.UseVisualStyleBackColor = false;
+            btnA2.Click += ParkYeri_Click;
             // 
             // btnA1
             // 
@@ -190,6 +197,7 @@
             btnA1.TabIndex = 0;
             btnA1.Text = "A-1";
             btnA1.UseVisualStyleBackColor = false;
+            btnA1.Click += ParkYeri_Click;
             // 
             // grpAracIslemleri
             // 
@@ -230,6 +238,7 @@
             btnAracGiris.TabIndex = 7;
             btnAracGiris.Text = "Araç Girişi";
             btnAracGiris.UseVisualStyleBackColor = true;
+            btnAracGiris.Click += btnAracGiris_Click;
             // 
             // grpEkHizmetler
             // 
@@ -403,6 +412,7 @@
             btnOturumuKapat.TabIndex = 5;
             btnOturumuKapat.Text = "Oturumu Kapat";
             btnOturumuKapat.UseVisualStyleBackColor = true;
+            btnOturumuKapat.Click += btnOturumuKapat_Click_1;
             // 
             // grpIslemGecmisi
             // 
@@ -441,6 +451,37 @@
             grpYoneticiPaneli.TabStop = false;
             grpYoneticiPaneli.Text = "Yönetici Paneli";
             // 
+            // chkSensorSimulasyonu
+            // 
+            chkSensorSimulasyonu.AutoSize = true;
+            chkSensorSimulasyonu.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 162);
+            chkSensorSimulasyonu.Location = new Point(20, 200);
+            chkSensorSimulasyonu.Name = "chkSensorSimulasyonu";
+            chkSensorSimulasyonu.Size = new Size(225, 21);
+            chkSensorSimulasyonu.TabIndex = 6;
+            chkSensorSimulasyonu.Text = "Sensör simülasyonunu başlat (IoT)";
+            chkSensorSimulasyonu.UseVisualStyleBackColor = true;
+            // 
+            // lblIslemSayisi
+            // 
+            lblIslemSayisi.AutoSize = true;
+            lblIslemSayisi.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 162);
+            lblIslemSayisi.Location = new Point(20, 140);
+            lblIslemSayisi.Name = "lblIslemSayisi";
+            lblIslemSayisi.Size = new Size(129, 17);
+            lblIslemSayisi.TabIndex = 5;
+            lblIslemSayisi.Text = "Tamamlanan işlem: 0";
+            // 
+            // lblKasa
+            // 
+            lblKasa.AutoSize = true;
+            lblKasa.Font = new Font("Segoe UI", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 162);
+            lblKasa.Location = new Point(20, 100);
+            lblKasa.Name = "lblKasa";
+            lblKasa.Size = new Size(197, 25);
+            lblKasa.TabIndex = 4;
+            lblKasa.Text = "Günlük Kasa: 0,00 TL";
+            // 
             // btnUcretGuncelle
             // 
             btnUcretGuncelle.Location = new Point(370, 33);
@@ -475,37 +516,6 @@
             lblSaatlikUcret.Size = new Size(136, 15);
             lblSaatlikUcret.TabIndex = 0;
             lblSaatlikUcret.Text = "Saatlik ücret (Otomobil):";
-            // 
-            // lblKasa
-            // 
-            lblKasa.AutoSize = true;
-            lblKasa.Font = new Font("Segoe UI", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 162);
-            lblKasa.Location = new Point(20, 100);
-            lblKasa.Name = "lblKasa";
-            lblKasa.Size = new Size(197, 25);
-            lblKasa.TabIndex = 4;
-            lblKasa.Text = "Günlük Kasa: 0,00 TL";
-            // 
-            // lblIslemSayisi
-            // 
-            lblIslemSayisi.AutoSize = true;
-            lblIslemSayisi.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 162);
-            lblIslemSayisi.Location = new Point(20, 140);
-            lblIslemSayisi.Name = "lblIslemSayisi";
-            lblIslemSayisi.Size = new Size(129, 17);
-            lblIslemSayisi.TabIndex = 5;
-            lblIslemSayisi.Text = "Tamamlanan işlem: 0";
-            // 
-            // chkSensorSimulasyonu
-            // 
-            chkSensorSimulasyonu.AutoSize = true;
-            chkSensorSimulasyonu.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 162);
-            chkSensorSimulasyonu.Location = new Point(20, 200);
-            chkSensorSimulasyonu.Name = "chkSensorSimulasyonu";
-            chkSensorSimulasyonu.Size = new Size(225, 21);
-            chkSensorSimulasyonu.TabIndex = 6;
-            chkSensorSimulasyonu.Text = "Sensör simülasyonunu başlat (IoT)";
-            chkSensorSimulasyonu.UseVisualStyleBackColor = true;
             // 
             // tmrSensor
             // 
