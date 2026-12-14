@@ -49,10 +49,7 @@ C# Windows Forms ile geliştirilmiş, park yerlerinin doluluğunu anlık takip e
 | admin | 1234 | Yönetici |
 | gorevli | 1234 | Görevli |
 
-## 🔮 Gelecek Geliştirmeler
-- MySQL veritabanı entegrasyonu (veritabanı tasarımı: [akilli-otopark-veritabani](https://github.com/ahsenyazicix-jpg/akilli-otopark-veritabani))
-- Gerçek park sensörleri ve plaka tanıma kameraları
-- Sürücüler için mobil uygulama ve online ödeme
+
 
 ## 👤 Geliştirici
 [Ahsen Yazıcı] – Bilgisayar Programcılığı
