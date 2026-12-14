@@ -11,6 +11,11 @@
         int doluYerSayisi = 0;
         int toplamYerSayisi = 8;
 
+        // Ücret ve kasa bilgileri
+        decimal saatlikUcret = 40;    // otomobil için saatlik ücret (yönetici değiştirebilir)
+        decimal gunlukKasa = 0;
+        int tamamlananIslem = 0;
+
         public FrmAnaSayfa(string kullaniciAdi, string rol)
         {
             InitializeComponent();
@@ -189,6 +194,133 @@
             SecimiSifirla();
         }
 
+        // ---------------- ÇIKIŞ VE ÖDEME ----------------
+
+        private void btnAracCikis_Click(object sender, EventArgs e)
+        {
+            if (seciliYer == null || seciliYer.Tag == null)
+            {
+                MessageBox.Show("Lütfen dolu bir park yeri seçiniz.", "Uyarı",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            AracBilgisi arac = (AracBilgisi)seciliYer.Tag;
+            string yerKodu = seciliYer.Text.Substring(0, 3);
+            DateTime cikisZamani = DateTime.Now;
+
+            // 1) Süre: Başlayan her saat tam saat sayılır (en az 1 saat)
+            TimeSpan sure = cikisZamani - arac.GirisZamani;
+            int saat = (int)Math.Ceiling(sure.TotalHours);
+            if (saat < 1)
+            {
+                saat = 1;
+            }
+
+            // 2) Araç tipine göre saatlik ücret
+            decimal aracSaatlikUcret;
+            switch (arac.AracTipi)
+            {
+                case "SUV":
+                    aracSaatlikUcret = saatlikUcret * 1.25m;
+                    break;
+                case "Minibüs":
+                    aracSaatlikUcret = saatlikUcret * 1.75m;
+                    break;
+                case "Motosiklet":
+                    aracSaatlikUcret = saatlikUcret * 0.5m;
+                    break;
+                default:
+                    aracSaatlikUcret = saatlikUcret;
+                    break;
+            }
+
+            decimal parkUcreti = aracSaatlikUcret * saat;
+
+            // 3) Yoğunluk çarpanı: Doluluk %75 ve üzerindeyse ücret 1.25 katı
+            decimal yogunlukCarpani = 1.00m;
+            if (doluYerSayisi * 100 / toplamYerSayisi >= 75)
+            {
+                yogunlukCarpani = 1.25m;
+            }
+            parkUcreti = parkUcreti * yogunlukCarpani;
+
+            // 4) Abonelik indirimi (sadece park ücretine uygulanır)
+            decimal indirim = 0;
+            if (arac.Abonelik == "Aylık")
+            {
+                indirim = parkUcreti * 0.20m;
+            }
+            else if (arac.Abonelik == "Yıllık")
+            {
+                indirim = parkUcreti * 0.35m;
+            }
+
+            // 5) Ek hizmetler
+            decimal hizmetUcreti = 0;
+            if (arac.Yikama)
+            {
+                hizmetUcreti = hizmetUcreti + 150;
+            }
+            if (arac.Sarj)
+            {
+                hizmetUcreti = hizmetUcreti + 120;
+            }
+            if (arac.Vale)
+            {
+                hizmetUcreti = hizmetUcreti + 100;
+            }
+
+            decimal toplamTutar = parkUcreti - indirim + hizmetUcreti;
+
+            // 6) Ödeme fişi
+            string fis = "Plaka: " + arac.Plaka + "  (" + arac.AracTipi + ")\n" +
+                         "Park yeri: " + yerKodu + "\n" +
+                         "Giriş: " + arac.GirisZamani.ToString("HH:mm") +
+                         "   Çıkış: " + cikisZamani.ToString("HH:mm") + "\n" +
+                         "Süre: " + saat + " saat\n\n" +
+                         "Park ücreti: " + parkUcreti.ToString("N2") + " TL\n";
+
+            if (yogunlukCarpani > 1)
+            {
+                fis = fis + "   (Yoğun saat tarifesi x1.25 uygulandı)\n";
+            }
+
+            fis = fis + "Abonelik indirimi (" + arac.Abonelik + "): -" + indirim.ToString("N2") + " TL\n" +
+                        "Ek hizmetler: " + hizmetUcreti.ToString("N2") + " TL\n" +
+                        "---------------------------------\n" +
+                        "TOPLAM: " + toplamTutar.ToString("N2") + " TL\n\n" +
+                        "Ödeme alındı mı?";
+
+            DialogResult cevap = MessageBox.Show(fis, "Çıkış ve Ödeme",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+            if (cevap == DialogResult.No)
+            {
+                // Ödeme alınmadıysa çıkış iptal, araç park yerinde kalır
+                return;
+            }
+
+            // Ödeme alındı: Kasa ve istatistikler güncellenir
+            gunlukKasa = gunlukKasa + toplamTutar;
+            tamamlananIslem++;
+            lblKasa.Text = "Günlük Kasa: " + gunlukKasa.ToString("N2") + " TL";
+            lblIslemSayisi.Text = "Tamamlanan işlem: " + tamamlananIslem;
+
+            // Park yeri boşaltılır
+            seciliYer.Tag = null;
+            seciliYer.Text = yerKodu;
+            seciliYer.BackColor = Color.LightGreen;
+
+            doluYerSayisi--;
+            DolulukGuncelle();
+
+            lstIslemler.Items.Insert(0, "[" + cikisZamani.ToString("HH:mm") + "] ÇIKIŞ   " +
+                yerKodu + "   " + arac.Plaka + "   Ödenen: " + toplamTutar.ToString("N2") + " TL");
+
+            SecimiSifirla();
+        }
+
         // ---------------- YARDIMCI METOTLAR ----------------
 
         private void GirisAlanlariniAyarla(bool acik)
@@ -247,11 +379,6 @@
             {
                 this.Close();
             }
-        }
-
-        private void btnOturumuKapat_Click_1(object sender, EventArgs e)
-        {
-
         }
     }
 }

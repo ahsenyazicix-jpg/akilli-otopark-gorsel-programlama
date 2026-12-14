@@ -228,6 +228,7 @@
             btnAracCikis.TabIndex = 8;
             btnAracCikis.Text = "Çıkış ve Ödeme";
             btnAracCikis.UseVisualStyleBackColor = true;
+            btnAracCikis.Click += btnAracCikis_Click;
             // 
             // btnAracGiris
             // 
@@ -412,8 +413,7 @@
             btnOturumuKapat.TabIndex = 5;
             btnOturumuKapat.Text = "Oturumu Kapat";
             btnOturumuKapat.UseVisualStyleBackColor = true;
-            btnOturumuKapat.Click += btnOturumuKapat_Click_1;
-            // 
+            btnOturumuKapat.Click += btnOturumuKapat_Click;            // 
             // grpIslemGecmisi
             // 
             grpIslemGecmisi.BackColor = SystemColors.ActiveCaption;
