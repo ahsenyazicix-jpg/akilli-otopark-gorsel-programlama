@@ -51,6 +51,8 @@
             chkYikama = new CheckBox();
             chkSarj = new CheckBox();
             chkVale = new CheckBox();
+            btnAracGiris = new Button();
+            btnAracCikis = new Button();
             grpParkYerleri.SuspendLayout();
             grpAracIslemleri.SuspendLayout();
             grpAbonelik.SuspendLayout();
@@ -174,6 +176,8 @@
             // grpAracIslemleri
             // 
             grpAracIslemleri.BackColor = SystemColors.ActiveBorder;
+            grpAracIslemleri.Controls.Add(btnAracCikis);
+            grpAracIslemleri.Controls.Add(btnAracGiris);
             grpAracIslemleri.Controls.Add(grpEkHizmetler);
             grpAracIslemleri.Controls.Add(grpAbonelik);
             grpAracIslemleri.Controls.Add(cmbAracTipi);
@@ -323,6 +327,26 @@
             chkVale.Text = "Vale (100 TL)";
             chkVale.UseVisualStyleBackColor = true;
             // 
+            // btnAracGiris
+            // 
+            btnAracGiris.Enabled = false;
+            btnAracGiris.Location = new Point(330, 165);
+            btnAracGiris.Name = "btnAracGiris";
+            btnAracGiris.Size = new Size(140, 45);
+            btnAracGiris.TabIndex = 7;
+            btnAracGiris.Text = "Araç Girişi";
+            btnAracGiris.UseVisualStyleBackColor = true;
+            // 
+            // btnAracCikis
+            // 
+            btnAracCikis.Enabled = false;
+            btnAracCikis.Location = new Point(480, 165);
+            btnAracCikis.Name = "btnAracCikis";
+            btnAracCikis.Size = new Size(140, 45);
+            btnAracCikis.TabIndex = 8;
+            btnAracCikis.Text = "Çıkış ve Ödeme";
+            btnAracCikis.UseVisualStyleBackColor = true;
+            // 
             // FrmAnaSayfa
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -370,5 +394,7 @@
         private CheckBox chkVale;
         private CheckBox chkSarj;
         private CheckBox chkYikama;
+        private Button btnAracCikis;
+        private Button btnAracGiris;
     }
 }
