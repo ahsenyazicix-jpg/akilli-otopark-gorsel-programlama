@@ -7,6 +7,7 @@ namespace AkilliOtopark
         public FrmGiris()
         {
             InitializeComponent();
+            TemaUygula();
         }
 
         private void txtKullaniciAdi_TextChanged(object sender, EventArgs e)
@@ -105,6 +106,26 @@ namespace AkilliOtopark
         private void btnKapat_Click(object sender, EventArgs e)
         {
             Application.Exit();
+        }
+
+        // ---------------- RENK TEMASI (PASTEL) ----------------
+
+        private void TemaUygula()
+        {
+            this.BackColor = Color.FromArgb(255, 248, 225);
+            lblBaslik.ForeColor = Color.FromArgb(52, 84, 122);
+
+            btnGiris.BackColor = Color.FromArgb(174, 214, 241);
+            btnGiris.ForeColor = Color.FromArgb(44, 62, 80);
+            btnGiris.FlatStyle = FlatStyle.Flat;
+            btnGiris.FlatAppearance.BorderSize = 0;
+            btnGiris.Cursor = Cursors.Hand;
+
+            btnKapat.BackColor = Color.FromArgb(214, 224, 235);
+            btnKapat.ForeColor = Color.FromArgb(44, 62, 80);
+            btnKapat.FlatStyle = FlatStyle.Flat;
+            btnKapat.FlatAppearance.BorderSize = 0;
+            btnKapat.Cursor = Cursors.Hand;
         }
     }
 }

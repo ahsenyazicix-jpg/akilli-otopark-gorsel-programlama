@@ -19,9 +19,14 @@
         // Sensör simülasyonu için rastgele sayı üretici
         Random rastgele = new Random();
 
+        // Park yeri renkleri (boş: pastel yeşil, dolu: pastel mercan)
+        Color bosRenk = Color.FromArgb(186, 230, 201);
+        Color doluRenk = Color.FromArgb(255, 179, 171);
+
         public FrmAnaSayfa(string kullaniciAdi, string rol)
         {
             InitializeComponent();
+            TemaUygula();
             aktifKullanici = kullaniciAdi;
             aktifRol = rol;
         }
@@ -183,7 +188,7 @@
             string yerKodu = seciliYer.Text.Substring(0, 3);
             seciliYer.Tag = arac;
             seciliYer.Text = yerKodu + "\n" + plaka;
-            seciliYer.BackColor = Color.LightCoral;
+            seciliYer.BackColor = doluRenk;
 
             doluYerSayisi++;
             DolulukGuncelle();
@@ -289,8 +294,13 @@
                 fis = fis + "   (Yoğun saat tarifesi x1.25 uygulandı)\n";
             }
 
-            fis = fis + "Abonelik indirimi (" + arac.Abonelik + "): -" + indirim.ToString("N2") + " TL\n" +
-                        "Ek hizmetler: " + hizmetUcreti.ToString("N2") + " TL\n" +
+            // İndirim varsa fişte gösterilir
+            if (indirim > 0)
+            {
+                fis = fis + "Abonelik indirimi (" + arac.Abonelik + "): -" + indirim.ToString("N2") + " TL\n";
+            }
+
+            fis = fis + "Ek hizmetler: " + hizmetUcreti.ToString("N2") + " TL\n" +
                         "---------------------------------\n" +
                         "TOPLAM: " + toplamTutar.ToString("N2") + " TL\n\n" +
                         "Ödeme alındı mı?";
@@ -413,7 +423,7 @@
 
                 yer.Tag = arac;
                 yer.Text = yerKodu + "\n" + arac.Plaka;
-                yer.BackColor = Color.LightCoral;
+                yer.BackColor = doluRenk;
 
                 doluYerSayisi++;
                 DolulukGuncelle();
@@ -462,7 +472,7 @@
             string yerKodu = yer.Text.Substring(0, 3);
             yer.Tag = null;
             yer.Text = yerKodu;
-            yer.BackColor = Color.LightGreen;
+            yer.BackColor = bosRenk;
             doluYerSayisi--;
             DolulukGuncelle();
         }
@@ -503,12 +513,12 @@
             if (yuzde >= 75)
             {
                 lblTarife.Text = "Tarife: Yoğun (x1.25)";
-                lblTarife.ForeColor = Color.Red;
+                lblTarife.ForeColor = Color.FromArgb(192, 57, 43);
             }
             else
             {
                 lblTarife.Text = "Tarife: Normal";
-                lblTarife.ForeColor = Color.Green;
+                lblTarife.ForeColor = Color.FromArgb(46, 125, 80);
             }
         }
 
@@ -523,6 +533,75 @@
             {
                 this.Close();
             }
+        }
+
+        // ---------------- RENK TEMASI (PASTEL) ----------------
+
+        private void TemaUygula()
+        {
+            Color koyuYazi = Color.FromArgb(44, 62, 80);
+
+            // Form arka planı: pastel krem-sarı
+            this.BackColor = Color.FromArgb(255, 248, 225);
+
+            // Kutular
+            KutuStili(grpParkYerleri);
+            KutuStili(grpAracIslemleri);
+            KutuStili(grpIslemGecmisi);
+            KutuStili(grpYoneticiPaneli);
+            KutuStili(grpAbonelik);
+            KutuStili(grpEkHizmetler);
+
+            // Park yerleri
+            ParkYeriStili(btnA1);
+            ParkYeriStili(btnA2);
+            ParkYeriStili(btnA3);
+            ParkYeriStili(btnA4);
+            ParkYeriStili(btnB1);
+            ParkYeriStili(btnB2);
+            ParkYeriStili(btnB3);
+            ParkYeriStili(btnB4);
+
+            // İşlem butonları (pastel tonlar)
+            ButonStili(btnAracGiris, Color.FromArgb(174, 214, 241));
+            ButonStili(btnAracCikis, Color.FromArgb(255, 221, 130));
+            ButonStili(btnUcretGuncelle, Color.FromArgb(174, 214, 241));
+            ButonStili(btnOturumuKapat, Color.FromArgb(214, 224, 235));
+
+            // Yazılar
+            lblKullanici.ForeColor = koyuYazi;
+            lblDoluluk.ForeColor = koyuYazi;
+            lblSeciliYer.ForeColor = koyuYazi;
+            lblKasa.ForeColor = Color.FromArgb(46, 125, 80);
+
+            // İşlem geçmişi: Her harfi aynı genişlikte olan yazı tipi, satırlar düzgün hizalanır
+            lstIslemler.Font = new Font("Consolas", 9.75f);
+            lstIslemler.ForeColor = koyuYazi;
+        }
+
+        private void KutuStili(GroupBox kutu)
+        {
+            kutu.BackColor = Color.White;
+            kutu.ForeColor = Color.FromArgb(52, 84, 122);
+        }
+
+        private void ParkYeriStili(Button yer)
+        {
+            yer.BackColor = bosRenk;
+            yer.ForeColor = Color.FromArgb(44, 62, 80);
+            yer.FlatStyle = FlatStyle.Flat;
+            yer.FlatAppearance.BorderSize = 0;
+            yer.Cursor = Cursors.Hand;
+        }
+
+        private void ButonStili(Button buton, Color renk)
+        {
+            buton.BackColor = renk;
+            buton.ForeColor = Color.FromArgb(44, 62, 80);
+            buton.FlatStyle = FlatStyle.Flat;
+            buton.FlatAppearance.BorderSize = 0;
+            buton.Font = new Font("Segoe UI", 10, FontStyle.Bold);
+            buton.Cursor = Cursors.Hand;
         }
     }
 }

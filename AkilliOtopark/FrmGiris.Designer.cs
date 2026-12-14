@@ -55,9 +55,10 @@
             // lblKullaniciAdi
             // 
             lblKullaniciAdi.AutoSize = true;
+            lblKullaniciAdi.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             lblKullaniciAdi.Location = new Point(83, 118);
             lblKullaniciAdi.Name = "lblKullaniciAdi";
-            lblKullaniciAdi.Size = new Size(76, 15);
+            lblKullaniciAdi.Size = new Size(77, 15);
             lblKullaniciAdi.TabIndex = 1;
             lblKullaniciAdi.Text = "Kullanıcı Adı:";
             // 
@@ -72,9 +73,10 @@
             // lblSifre
             // 
             lblSifre.AutoSize = true;
+            lblSifre.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             lblSifre.Location = new Point(83, 163);
             lblSifre.Name = "lblSifre";
-            lblSifre.Size = new Size(33, 15);
+            lblSifre.Size = new Size(37, 15);
             lblSifre.TabIndex = 3;
             lblSifre.Text = "Şifre:";
             // 
@@ -90,9 +92,10 @@
             // chkSifreGoster
             // 
             chkSifreGoster.AutoSize = true;
+            chkSifreGoster.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             chkSifreGoster.Location = new Point(165, 189);
             chkSifreGoster.Name = "chkSifreGoster";
-            chkSifreGoster.Size = new Size(94, 19);
+            chkSifreGoster.Size = new Size(101, 19);
             chkSifreGoster.TabIndex = 5;
             chkSifreGoster.Text = "Şifreyi göster";
             chkSifreGoster.UseVisualStyleBackColor = true;
@@ -102,6 +105,7 @@
             // 
             grpRol.Controls.Add(rdbGorevli);
             grpRol.Controls.Add(rdbYonetici);
+            grpRol.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             grpRol.Location = new Point(165, 214);
             grpRol.Name = "grpRol";
             grpRol.Size = new Size(113, 69);
@@ -114,7 +118,7 @@
             rdbGorevli.AutoSize = true;
             rdbGorevli.Location = new Point(13, 42);
             rdbGorevli.Name = "rdbGorevli";
-            rdbGorevli.Size = new Size(62, 19);
+            rdbGorevli.Size = new Size(66, 19);
             rdbGorevli.TabIndex = 1;
             rdbGorevli.Text = "Görevli";
             rdbGorevli.UseVisualStyleBackColor = true;
@@ -124,36 +128,43 @@
             rdbYonetici.AutoSize = true;
             rdbYonetici.Location = new Point(13, 20);
             rdbYonetici.Name = "rdbYonetici";
-            rdbYonetici.Size = new Size(67, 19);
+            rdbYonetici.Size = new Size(69, 19);
             rdbYonetici.TabIndex = 0;
             rdbYonetici.Text = "Yönetici";
             rdbYonetici.UseVisualStyleBackColor = true;
             // 
             // btnGiris
             // 
+            btnGiris.BackColor = Color.CornflowerBlue;
             btnGiris.Enabled = false;
+            btnGiris.FlatStyle = FlatStyle.Flat;
+            btnGiris.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
             btnGiris.Location = new Point(118, 297);
             btnGiris.Name = "btnGiris";
-            btnGiris.Size = new Size(75, 23);
+            btnGiris.Size = new Size(75, 32);
             btnGiris.TabIndex = 7;
             btnGiris.Text = "Giriş Yap";
-            btnGiris.UseVisualStyleBackColor = true;
+            btnGiris.UseVisualStyleBackColor = false;
             btnGiris.Click += btnGiris_Click;
             // 
             // btnKapat
             // 
+            btnKapat.BackColor = Color.CornflowerBlue;
+            btnKapat.FlatStyle = FlatStyle.Flat;
+            btnKapat.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
             btnKapat.Location = new Point(203, 297);
             btnKapat.Name = "btnKapat";
-            btnKapat.Size = new Size(75, 23);
+            btnKapat.Size = new Size(75, 32);
             btnKapat.TabIndex = 8;
             btnKapat.Text = "Kapat";
-            btnKapat.UseVisualStyleBackColor = true;
+            btnKapat.UseVisualStyleBackColor = false;
             btnKapat.Click += btnKapat_Click;
             // 
             // FrmGiris
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.PaleTurquoise;
             ClientSize = new Size(384, 341);
             Controls.Add(btnKapat);
             Controls.Add(btnGiris);
